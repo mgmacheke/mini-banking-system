@@ -1,16 +1,28 @@
 package org.moss;
 
 public class BankAccount {
-    private double startingBalance;
+    private double balance;
 
-    public BankAccount(double startingBalance) {
-        if (startingBalance < 0){
+    public BankAccount(double balance) {
+        if (balance < 0){
             throw  new IllegalArgumentException("Balance should not start on negative amount");
         }
-        this.startingBalance = startingBalance;
+        this.balance = balance;
     }
 
-    public double getStartingBalance() {
-        return startingBalance;
+    public double getBalance() {
+        return balance;
+    }
+
+    public void processTransaction(Transaction transaction) {
+        if (transaction == null) {
+            throw new IllegalArgumentException("Transaction must not be null");
+        }
+        if (TransactionType.DEPOSIT == transaction.getType()){
+            balance += transaction.getAmount();
+        } else if (transaction.getType() == TransactionType.WITHDRAWAL) {
+            int withdrawalAmount = transaction.getAmount();
+            balance = balance - withdrawalAmount;
+        }
     }
 }
