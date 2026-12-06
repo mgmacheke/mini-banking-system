@@ -9,4 +9,8 @@ public class BankAccount {
         }
         this.startingBalance = startingBalance;
     }
+
+    public double getStartingBalance() {
+        return startingBalance;
+    }
 }
