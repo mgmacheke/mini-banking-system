@@ -1,6 +1,6 @@
 package org.moss;
 
-public class BankAccount {
+public class BankAccount implements Account{
     private double balance;
 
     public BankAccount(double balance) {
@@ -19,10 +19,14 @@ public class BankAccount {
             throw new IllegalArgumentException("Transaction must not be null");
         }
         if (TransactionType.DEPOSIT == transaction.getType()){
-            balance += transaction.getAmount();
+            balance = balance + transaction.getAmount();
         } else if (transaction.getType() == TransactionType.WITHDRAWAL) {
             int withdrawalAmount = transaction.getAmount();
             balance = balance - withdrawalAmount;
         }
+    }
+
+    public void printAccountType() {
+        System.out.println("Standard bank account");
     }
 }
