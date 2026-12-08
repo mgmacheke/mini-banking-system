@@ -1,29 +1,21 @@
 package org.moss;
 
-public class BankAccount implements Account{
-    private double balance;
-
+public class BankAccount extends AbstractAccount{
     public BankAccount(double balance) {
-        if (balance < 0){
-            throw  new IllegalArgumentException("Balance should not start on negative amount");
-        }
-        this.balance = balance;
+        super(balance);
     }
 
-    public double getBalance() {
-        return balance;
-    }
+    @Override
+    protected void withdraw(Transaction transaction) {
+        double withdrawalAmount = transaction.getAmount();
 
-    public void processTransaction(Transaction transaction) {
-        if (transaction == null) {
-            throw new IllegalArgumentException("Transaction must not be null");
+        if (withdrawalAmount > getBalance()) {
+            throw new IllegalArgumentException(
+                    "Withdrawal should not be greater than Balance."
+            );
         }
-        if (TransactionType.DEPOSIT == transaction.getType()){
-            balance = balance + transaction.getAmount();
-        } else if (transaction.getType() == TransactionType.WITHDRAWAL) {
-            int withdrawalAmount = transaction.getAmount();
-            balance = balance - withdrawalAmount;
-        }
+
+        deductBalance(withdrawalAmount);
     }
 
     public void printAccountType() {
