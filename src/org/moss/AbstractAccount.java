@@ -1,7 +1,12 @@
 package org.moss;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public abstract class AbstractAccount implements Account {
     private double balance;
+    private List<TransactionRecord> transactions = new ArrayList<>();
 
     public AbstractAccount(double startingBalance) {
         if (startingBalance < 0) {
@@ -33,11 +38,18 @@ public abstract class AbstractAccount implements Account {
     public void processTransaction(Transaction transaction) {
         validateTransaction(transaction);
 
-        if (transaction.getType() == TransactionType.DEPOSIT) {
-            deposit(transaction);
-        } else if (transaction.getType() == TransactionType.WITHDRAWAL) {
-            withdraw(transaction);
+        try {
+            if (transaction.getType() == TransactionType.DEPOSIT) {
+                deposit(transaction);
+            } else if (transaction.getType() == TransactionType.WITHDRAWAL) {
+                withdraw(transaction);
+            }
+            transactions.add(new TransactionRecord(transaction, TransactionStatus.SUCCESSFUL));
+        }catch (IllegalArgumentException e){
+            transactions.add(new TransactionRecord(transaction, TransactionStatus.FAILED));
+            throw e;
         }
+
     }
 
     protected void deductBalance(double amount) {
@@ -45,5 +57,9 @@ public abstract class AbstractAccount implements Account {
             throw new IllegalArgumentException("Amount must be positive");
         }
         balance = balance - amount;
+    }
+
+    public List<TransactionRecord> getTransactions() {
+        return Collections.unmodifiableList(transactions);
     }
 }

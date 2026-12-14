@@ -2,9 +2,9 @@ package org.moss;
 
 public class Transaction {
     private final TransactionType type;
-    private final int amount;
+    private final double amount;
 
-    public Transaction(TransactionType type, int amount){
+    public Transaction(TransactionType type, double amount){
         if (type == null) {
             throw new IllegalArgumentException(
                     "Transaction Type must not be null"
@@ -23,7 +23,7 @@ public class Transaction {
         return type;
     }
 
-    public int getAmount() {
+    public double getAmount() {
         return amount;
     }
 }

@@ -10,9 +10,7 @@ public class BankAccount extends AbstractAccount{
         double withdrawalAmount = transaction.getAmount();
 
         if (withdrawalAmount > getBalance()) {
-            throw new IllegalArgumentException(
-                    "Withdrawal should not be greater than Balance."
-            );
+            throw new IllegalArgumentException("Withdrawal should not be greater than Balance.");
         }
 
         deductBalance(withdrawalAmount);
