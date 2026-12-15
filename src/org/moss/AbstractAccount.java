@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public abstract class AbstractAccount implements Account {
+public abstract class AbstractAccount implements TransactableAccount {
     private double balance;
     private List<TransactionRecord> transactions = new ArrayList<>();
 
