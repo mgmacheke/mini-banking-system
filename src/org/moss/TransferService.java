@@ -1,7 +1,7 @@
 package org.moss;
 
 public class TransferService {
-    public void transfer(Account source, Account destination, double amount){
+    public void transfer(TransactableAccount source, TransactableAccount destination, double amount){
 
         if (amount <= 0) {
             throw new IllegalArgumentException("Amount must be positive");
