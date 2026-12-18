@@ -1,16 +1,19 @@
 package org.moss;
 
 public class BankAccount extends AbstractAccount{
-    public BankAccount(double balance) {
+    private WithdrawalStrategy withdrawalStrategy;
+
+    public BankAccount(double balance, WithdrawalStrategy withdrawalStrategy) {
         super(balance);
+        this.withdrawalStrategy = withdrawalStrategy;
     }
 
     @Override
     protected void withdraw(Transaction transaction) {
         double withdrawalAmount = transaction.getAmount();
 
-        if (withdrawalAmount > getBalance()) {
-            throw new IllegalArgumentException("Withdrawal should not be greater than Balance.");
+        if (!withdrawalStrategy.canWithdraw(getBalance(), withdrawalAmount)) {
+            throw new IllegalArgumentException("Withdrawal not allowed");
         }
 
         deductBalance(withdrawalAmount);
