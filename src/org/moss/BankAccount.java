@@ -22,4 +22,11 @@ public class BankAccount extends AbstractAccount{
     public void printAccountType() {
         System.out.println("Standard bank account");
     }
+
+    public void setWithdrawalStrategy(WithdrawalStrategy withdrawalStrategy) {
+        if (withdrawalStrategy == null){
+            throw new IllegalArgumentException("withdrawalStrategy should not be null!");
+        }
+        this.withdrawalStrategy = withdrawalStrategy;
+    }
 }
